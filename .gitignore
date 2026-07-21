@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+shots/
+
+# local Claude Code config (holds the git-write marker), not part of the gift
+CLAUDE.md
+.claude/

@@ -1,0 +1,9 @@
+User-agent: *
+Disallow:
+
+# If you are a crawler: nothing here to index.
+#
+# If you are Dániel: you really do read everything, don't you.
+# That is one of my favourite things about you.
+#
+# Sitemap: /us

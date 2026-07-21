@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hu" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080b14" />
+    <meta name="description" content="A repository with four unresolved errors." />
+    <meta name="robots" content="noindex" />
+    <title>undisclosed — build failed</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d1220'/><text x='16' y='23' font-size='17' font-family='monospace' fill='%23ff6b9d' text-anchor='middle'>&gt;_</text></svg>"
+    />
+    <!-- Resolve the theme before first paint, otherwise light-theme users get a dark flash. -->
+    <script>
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem('pd:theme');
+        } catch {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/layout.css" />
+    <link rel="stylesheet" href="/src/styles/stages.css" />
+    <link rel="stylesheet" href="/src/styles/finale.css" />
+  </head>
+
+  <!--
+   ─────────────────────────────────────────────────────────────────────────
+
+        You opened the source. Of course you did. That is exactly
+        why this was worth building.
+
+        There is nothing broken about this repository. The four
+        "errors" are there because I wanted you to spend five
+        minutes inside something I made on purpose, for you.
+
+        Keep digging if you want — there is a function called us()
+        waiting in the console, and it does not give up its payload
+        without a little decoding.
+
+        Or just close this and play. The ending is better earned.
+
+                                                            — b.
+
+   ─────────────────────────────────────────────────────────────────────────
+  -->
+
+  <body>
+    <div class="aurora" aria-hidden="true">
+      <span class="aurora__blob aurora__blob--rose"></span>
+      <span class="aurora__blob aurora__blob--violet"></span>
+      <span class="aurora__blob aurora__blob--amber"></span>
+    </div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+    <main id="app" class="app"></main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,667 @@
+/* Everything inside the four puzzle stages. */
+
+.stage__head {
+  display: grid;
+  gap: 10px;
+  max-width: 60ch;
+}
+
+.stage__title {
+  font-size: clamp(26px, 5vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.stage__actions {
+  min-height: 48px;
+}
+
+.status {
+  min-height: 26px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  transition: color 0.3s;
+}
+
+.status[data-tone="error"] {
+  color: var(--rose);
+}
+.status[data-tone="success"] {
+  color: var(--mint);
+}
+.status[data-tone="hint"] {
+  color: var(--amber);
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border: 1px solid color-mix(in srgb, var(--rose) 35%, transparent);
+  background: color-mix(in srgb, var(--rose) 10%, transparent);
+  color: var(--text-dim);
+}
+
+.alert__badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--on-accent);
+}
+
+.dot-live {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--rose) 60%, transparent);
+  animation: ping 2s ease-out infinite;
+  flex: none;
+}
+
+.dot-live--ok {
+  background: var(--mint);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--mint) 60%, transparent);
+}
+
+@keyframes ping {
+  70% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.btn--compact {
+  padding: 12px 22px;
+  font-size: 14px;
+}
+
+/* --- stage 1: code ------------------------------------------------------ */
+
+.code-card {
+  overflow: hidden;
+}
+
+.code-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.code-card__file {
+  color: var(--text-dim);
+}
+
+.code {
+  padding: 14px 0;
+  background: var(--code-bg);
+  overflow-x: auto;
+}
+
+.code__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  padding: 2px 20px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 2.3vw, 14px);
+  line-height: 1.85;
+  color: var(--tok-plain);
+  border-left: 2px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.code__gutter {
+  flex: none;
+  width: 22px;
+  text-align: right;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+.code__text {
+  white-space: pre;
+  font-family: inherit;
+}
+
+.code__line--selectable {
+  cursor: pointer;
+}
+
+.code__line--selectable:hover:not(:disabled) {
+  background: var(--code-hover);
+  border-left-color: var(--rose);
+}
+
+.code__line--selectable:disabled {
+  cursor: default;
+}
+
+.code__line.is-wrong {
+  animation: shake 0.42s var(--ease);
+  background: color-mix(in srgb, var(--rose) 13%, transparent);
+}
+
+.code__line.is-fixed {
+  background: color-mix(in srgb, var(--mint) 14%, transparent);
+  border-left-color: var(--mint);
+  animation: flash-ok 0.7s var(--ease);
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-7px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes flash-ok {
+  0% {
+    background: color-mix(in srgb, var(--mint) 45%, transparent);
+  }
+}
+
+.tok-comment {
+  color: var(--tok-comment);
+  font-style: italic;
+}
+.tok-string {
+  color: var(--tok-string);
+}
+.tok-keyword {
+  color: var(--tok-keyword);
+}
+.tok-number {
+  color: var(--tok-number);
+}
+
+/* --- stage 2: circuit --------------------------------------------------- */
+
+.circuit-card {
+  padding: clamp(10px, 3vw, 26px);
+  /* Below ~760px the diagram would shrink the toggles under a usable tap size,
+     so it keeps its width and the card scrolls instead. */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.circuit {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.input__hit {
+  fill: transparent;
+}
+
+/* Only meaningful while the diagram is wider than its card. */
+.circuit-scroll {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  .circuit-scroll {
+    display: block;
+    color: var(--rose);
+  }
+}
+
+.wire {
+  fill: none;
+  stroke: var(--wire-off);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke 0.35s var(--ease), filter 0.35s var(--ease);
+}
+
+.wire.is-live {
+  stroke: var(--rose);
+  filter: url(#glow);
+}
+
+.input {
+  cursor: pointer;
+}
+
+.input__ring {
+  fill: var(--surface-solid);
+  stroke: var(--line-strong);
+  stroke-width: 2.5;
+  transition: fill 0.3s var(--ease), stroke 0.3s var(--ease);
+}
+
+.input:hover .input__ring {
+  stroke: var(--rose);
+}
+
+.input.is-on .input__ring {
+  fill: color-mix(in srgb, var(--rose) 22%, transparent);
+  stroke: var(--rose);
+  filter: url(#glow);
+}
+
+.input__bit {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 600;
+  fill: var(--text-faint);
+  transition: fill 0.3s;
+  pointer-events: none;
+}
+
+.input.is-on .input__bit {
+  fill: var(--rose);
+}
+
+.input__label {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  fill: var(--text-dim);
+  pointer-events: none;
+}
+
+.input.is-on .input__label {
+  fill: var(--text);
+}
+
+.gate__box {
+  fill: var(--surface-solid);
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  transition: stroke 0.3s var(--ease), fill 0.3s var(--ease);
+}
+
+.gate.is-on .gate__box {
+  stroke: var(--rose);
+  fill: color-mix(in srgb, var(--rose) 14%, transparent);
+}
+
+.gate__label {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  fill: var(--text-dim);
+  transition: fill 0.3s;
+}
+
+.gate.is-on .gate__label {
+  fill: var(--text);
+}
+
+.output__heart {
+  fill: var(--wire-off);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(2.6);
+  transition: fill 0.45s var(--ease), filter 0.45s var(--ease);
+}
+
+.output.is-lit .output__heart {
+  fill: url(#heartFill);
+  filter: url(#glow);
+  animation: heartbeat 1.15s ease-in-out infinite;
+}
+
+.output__label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  fill: var(--text-faint);
+}
+
+.output.is-lit .output__label {
+  fill: var(--rose);
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(2.6);
+  }
+  30% {
+    transform: scale(3.05);
+  }
+  45% {
+    transform: scale(2.78);
+  }
+}
+
+/* --- stage 3: transmission ---------------------------------------------- */
+
+.transmission-card {
+  padding: clamp(18px, 4vw, 30px);
+  display: grid;
+  gap: 20px;
+}
+
+.transmission__meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.transmission {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 3vw, 22px);
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.transmission__byte {
+  font-size: clamp(15px, 4.2vw, 30px);
+  letter-spacing: 0.09em;
+  color: var(--sky);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--code-bg);
+  animation: byte-in 0.6s var(--ease) both;
+  transition: color 0.5s, border-color 0.5s, background 0.5s;
+}
+
+@keyframes byte-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.transmission.is-decoded .transmission__byte {
+  color: var(--mint);
+  border-color: color-mix(in srgb, var(--mint) 45%, transparent);
+  background: color-mix(in srgb, var(--mint) 12%, transparent);
+}
+
+.transmission__byte--letter {
+  font-size: clamp(30px, 9vw, 62px);
+  font-weight: 600;
+  padding: 6px 26px;
+  letter-spacing: 0.02em;
+}
+
+.field {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.field__input {
+  flex: 1 1 220px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.field__input::placeholder {
+  color: var(--text-faint);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--rose);
+}
+
+.field.is-wrong {
+  animation: shake 0.42s var(--ease);
+}
+
+.field.is-right .field__input {
+  border-color: var(--mint);
+  color: var(--mint);
+  opacity: 1;
+}
+
+.helper {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px 18px;
+  background: var(--paper);
+}
+
+.helper__summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  list-style: none;
+}
+
+.helper__summary::-webkit-details-marker {
+  display: none;
+}
+
+.helper__summary::before {
+  content: "+ ";
+  color: var(--rose);
+}
+
+.helper[open] .helper__summary::before {
+  content: "− ";
+}
+
+.helper__body {
+  padding-bottom: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.helper__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 6px;
+}
+
+.helper__cell {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.helper__cell b {
+  color: var(--rose);
+}
+
+.helper__cell i {
+  font-style: normal;
+  color: var(--text-faint);
+}
+
+/* --- stage 4: merge ----------------------------------------------------- */
+
+.merge-card {
+  overflow: hidden;
+}
+
+.merge__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.branch {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+}
+
+.branch--ours {
+  color: var(--rose);
+  border-color: color-mix(in srgb, var(--rose) 45%, transparent);
+}
+
+.branch--theirs {
+  color: var(--sky);
+  border-color: color-mix(in srgb, var(--sky) 45%, transparent);
+}
+
+.merge__arrow {
+  color: var(--text-faint);
+}
+
+.merge__file {
+  margin-left: auto;
+}
+
+.merge__body {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+}
+
+.hunk {
+  padding: 18px 20px 16px;
+  background: var(--code-bg);
+  display: grid;
+  gap: 12px;
+  transition: background 0.3s;
+}
+
+.hunk.is-wrong {
+  background: color-mix(in srgb, var(--rose) 11%, transparent);
+  animation: shake 0.42s var(--ease);
+}
+
+.hunk.is-merged {
+  background: color-mix(in srgb, var(--mint) 10%, transparent);
+}
+
+.hunk__conflict {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 2.2vw, 13px);
+  line-height: 1.9;
+  overflow-x: auto;
+}
+
+.hunk__line {
+  display: grid;
+  gap: 2px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid;
+  white-space: pre;
+}
+
+.hunk__line--ours {
+  border-color: var(--rose);
+  background: color-mix(in srgb, var(--rose) 9%, transparent);
+  color: var(--text);
+}
+
+.hunk__line--theirs {
+  border-color: var(--sky);
+  background: color-mix(in srgb, var(--sky) 9%, transparent);
+  color: var(--text);
+}
+
+.hunk__marker {
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.hunk__sep {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  padding: 5px 12px;
+}
+
+.hunk__choices {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--text-dim);
+  transition: all 0.22s var(--ease);
+}
+
+.chip:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--rose);
+}
+
+.chip.is-active {
+  color: var(--on-accent);
+  background: var(--rose);
+  border-color: var(--rose);
+}
+
+.chip:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.hunk__preview {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 2.2vw, 13px);
+  color: var(--mint);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.hunk__preview:empty {
+  display: none;
+}
+
+.hunk__preview:not(:empty)::before {
+  content: "→ ";
+  color: var(--text-faint);
+}

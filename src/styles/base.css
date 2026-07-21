@@ -1,0 +1,234 @@
+/* Design tokens (both themes), reset and the ambient background. */
+
+:root {
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 24px;
+
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- dark (default) ----------------------------------------------------- */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #080b14;
+  --surface-1: rgba(20, 26, 43, 0.86);
+  --surface-2: rgba(8, 11, 20, 0.86);
+  --surface-solid: #0d1220;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #e8ecf6;
+  --text-dim: #97a1bb;
+  --text-faint: #5d6885;
+
+  --rose: #ff6b9d;
+  --rose-soft: #ffa8c5;
+  --violet: #a78bfa;
+  --amber: #ffb86b;
+  --mint: #5eead4;
+  --sky: #7dd3fc;
+  --on-accent: #26091a;
+
+  --aurora-opacity: 0.3;
+  --grain-opacity: 0.035;
+  --shadow: 0 24px 70px -20px rgba(0, 0, 0, 0.75);
+
+  --code-bg: rgba(3, 5, 12, 0.55);
+  --code-hover: rgba(255, 255, 255, 0.05);
+  --tok-comment: #5d6885;
+  --tok-string: #ffb86b;
+  --tok-keyword: #ff6b9d;
+  --tok-number: #a78bfa;
+  --tok-plain: #cdd5e8;
+
+  --wire-off: rgba(255, 255, 255, 0.12);
+  --paper: rgba(255, 255, 255, 0.03);
+}
+
+/* --- light --------------------------------------------------------------- */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #fbf6f3;
+  --surface-1: rgba(255, 255, 255, 0.92);
+  --surface-2: rgba(253, 247, 244, 0.92);
+  --surface-solid: #ffffff;
+  --line: rgba(43, 26, 46, 0.1);
+  --line-strong: rgba(43, 26, 46, 0.2);
+
+  --text: #241a2e;
+  --text-dim: #6b6076;
+  --text-faint: #948a9e;
+
+  --rose: #e03177;
+  --rose-soft: #f472a6;
+  --violet: #7c3aed;
+  --amber: #cf7811;
+  --mint: #0d9488;
+  --sky: #0284c7;
+  --on-accent: #ffffff;
+
+  --aurora-opacity: 0.2;
+  --grain-opacity: 0.02;
+  --shadow: 0 22px 60px -24px rgba(80, 40, 70, 0.35);
+
+  --code-bg: rgba(43, 26, 46, 0.035);
+  --code-hover: rgba(224, 49, 119, 0.07);
+  --tok-comment: #948a9e;
+  --tok-string: #b45309;
+  --tok-keyword: #c026a3;
+  --tok-number: #6d28d9;
+  --tok-plain: #3c3348;
+
+  --wire-off: rgba(43, 26, 46, 0.16);
+  --paper: rgba(255, 255, 255, 0.6);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Class-based `display` beats the UA [hidden] rule, so restate it with weight. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.45s var(--ease), color 0.45s var(--ease);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --- ambient background ------------------------------------------------- */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora__blob {
+  position: absolute;
+  width: 55vmax;
+  height: 55vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: var(--aurora-opacity);
+  will-change: transform;
+  transition: opacity 0.45s var(--ease);
+}
+
+.aurora__blob--rose {
+  background: radial-gradient(circle, var(--rose), transparent 65%);
+  top: -18vmax;
+  left: -12vmax;
+  animation: drift-a 26s var(--ease) infinite alternate;
+}
+
+.aurora__blob--violet {
+  background: radial-gradient(circle, var(--violet), transparent 65%);
+  bottom: -22vmax;
+  right: -14vmax;
+  animation: drift-b 32s var(--ease) infinite alternate;
+}
+
+.aurora__blob--amber {
+  background: radial-gradient(circle, var(--amber), transparent 65%);
+  top: 40%;
+  right: 15%;
+  opacity: calc(var(--aurora-opacity) * 0.55);
+  animation: drift-c 38s var(--ease) infinite alternate;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate3d(12vw, 8vh, 0) scale(1.15);
+  }
+}
+@keyframes drift-b {
+  to {
+    transform: translate3d(-14vw, -10vh, 0) scale(1.2);
+  }
+}
+@keyframes drift-c {
+  to {
+    transform: translate3d(-10vw, 12vh, 0) scale(0.85);
+  }
+}
+
+/* Fine noise so the large gradients do not band on cheap panels. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
