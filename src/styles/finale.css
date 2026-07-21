@@ -211,10 +211,10 @@
 
 .letter {
   display: grid;
-  gap: 14px;
+  gap: 17px;
   font-family: var(--font-serif);
-  font-size: clamp(15px, 2.3vw, 17.5px);
-  line-height: 1.75;
+  font-size: clamp(17px, 2.6vw, 20px);
+  line-height: 1.8;
   color: var(--text-dim);
   padding-left: 18px;
   border-left: 2px solid color-mix(in srgb, var(--rose) 40%, transparent);

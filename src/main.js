@@ -120,10 +120,21 @@ function rail(activeIndex) {
     { class: 'rail', ariaLabel: 'progress' },
     STAGES.map((_, index) => {
       const stateName = index === activeIndex ? 'active' : index < activeIndex ? 'done' : 'todo';
-      return el('div', { class: 'rail__step', dataState: stateName }, [
-        el('span', { class: 'rail__bullet' }),
-        el('span', { text: t(`stage.${index + 1}.name`) }),
-      ]);
+      // Any stage you have already reached is clickable — jump back or forward like a stepper.
+      const reachable = index <= maxReached && index !== activeIndex;
+      return el(
+        reachable ? 'button' : 'div',
+        {
+          class: `rail__step${reachable ? ' rail__step--link' : ''}`,
+          dataState: stateName,
+          type: reachable ? 'button' : null,
+          onClick: reachable ? () => renderStage(index) : null,
+        },
+        [
+          el('span', { class: 'rail__bullet' }),
+          el('span', { text: t(`stage.${index + 1}.name`) }),
+        ]
+      );
     })
   );
 }
@@ -154,9 +165,14 @@ async function show(node) {
 /* ── screens ─────────────────────────────────────────────────────────── */
 
 let rerender = renderIntro;
+let maxReached = 0;
+const solved = new Set();
 
 async function renderIntro() {
   rerender = renderIntro;
+  // Back to the very start is a fresh run.
+  maxReached = 0;
+  solved.clear();
 
   const log = el('div', { class: 'terminal' });
   const terminal = el('div', { class: 'card intro__terminal' }, [
@@ -194,6 +210,7 @@ async function renderIntro() {
 
 async function renderStage(index) {
   rerender = () => renderStage(index);
+  maxReached = Math.max(maxReached, index);
 
   const number = index + 1;
   const status = el('p', { class: 'status', role: 'status', ariaLive: 'polite' });
@@ -216,6 +233,13 @@ async function renderStage(index) {
     },
   });
 
+  const backButton = el('button', {
+    class: 'btn--back',
+    type: 'button',
+    text: `← ${t('nav.back')}`,
+    onClick: () => (index === 0 ? renderIntro() : renderStage(index - 1)),
+  });
+
   function setStatus(message, tone) {
     status.textContent = message;
     status.dataset.tone = tone;
@@ -225,6 +249,7 @@ async function renderStage(index) {
     t,
     language: state.language,
     solve: () => {
+      solved.add(index);
       continueButton.hidden = false;
       hintButton.disabled = true;
       continueButton.focus({ preventScroll: true });
@@ -232,8 +257,14 @@ async function renderStage(index) {
     feedback: setStatus,
   });
 
+  // Coming back to a stage you already solved: let it move on without redoing it.
+  if (solved.has(index)) {
+    continueButton.hidden = false;
+    hintButton.disabled = true;
+  }
+
   const screen = el('section', { class: 'screen screen--wide stack' }, [
-    rail(index),
+    el('div', { class: 'stage__topnav' }, [backButton, rail(index)]),
     el('div', { class: 'stage__head' }, [
       el('p', { class: 'kicker', text: `${t('nav.stage')} ${number} ${t('nav.of')} ${STAGES.length}` }),
       el('h2', { class: 'stage__title', text: t(`stage.${number}.title`) }),
@@ -303,7 +334,6 @@ async function renderFinale() {
       el('div', { class: 'letter' }, [
         el('p', { text: t('finale.p1') }),
         el('p', { text: t('finale.p2') }),
-        el('p', { text: t('finale.p3') }),
         el('p', { class: 'letter__sign', text: t('finale.signature') }),
       ]),
       el('div', { class: 'stats' }, stats),

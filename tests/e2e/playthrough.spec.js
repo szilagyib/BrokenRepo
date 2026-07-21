@@ -71,7 +71,7 @@ test.describe('the surprise', () => {
     await page.goto('/');
     await playThrough(page, { word: 'LOVE' });
 
-    await expect(page.locator('.finale__title')).toContainText('Boldog névnapot, Dániel');
+    await expect(page.locator('.finale__title')).toContainText('Boldog névnapot, Baba');
     await expect(page).toHaveTitle(/Boldog névnapot/);
     await expect(page.locator('.scene')).toBeVisible();
   });
@@ -81,7 +81,7 @@ test.describe('the surprise', () => {
     await page.locator('.lang-toggle').click();
     await playThrough(page, { word: 'LOVE' });
 
-    await expect(page.locator('.finale__title')).toContainText('Happy name day, Dániel');
+    await expect(page.locator('.finale__title')).toContainText('Happy name day, Baba');
   });
 });
 
@@ -123,6 +123,44 @@ test.describe('stages reject wrong answers', () => {
     }
     await page.getByRole('button', { name: /^Merge$/ }).click();
     await expect(page.locator('.status')).toHaveAttribute('data-tone', 'error');
+  });
+});
+
+test.describe('navigation', () => {
+  const BACK = /Vissza|Back/;
+
+  test('back button and rail stepper move between stages and keep solved state', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: START }).click();
+    await waitForStage(page, 1);
+    await solveStage1(page);
+    await goNext(page, 2);
+
+    // back to the (already solved) stage 1
+    await page.getByRole('button', { name: BACK }).click();
+    await waitForStage(page, 1);
+    // solved before -> you can move on without redoing it
+    await expect(page.getByRole('button', { name: NEXT })).toBeVisible();
+
+    // the rail step jumps forward again
+    await page.getByRole('button', { name: 'circuit', exact: true }).click();
+    await waitForStage(page, 2);
+
+    // back all the way to the intro
+    await page.getByRole('button', { name: BACK }).click();
+    await waitForStage(page, 1);
+    await page.getByRole('button', { name: BACK }).click();
+    await expect(page.getByRole('button', { name: START })).toBeVisible();
+  });
+
+  test('a not-yet-solved stage still gates the continue button', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: START }).click();
+    await waitForStage(page, 1);
+    await solveStage1(page);
+    await goNext(page, 2);
+    // stage 2 was reached but never solved -> no continue yet
+    await expect(page.getByRole('button', { name: NEXT })).toBeHidden();
   });
 });
 

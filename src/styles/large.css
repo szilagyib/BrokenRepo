@@ -1,0 +1,123 @@
+/*
+ * Large screens and curved ultrawides: scale the layout up so it fills the space
+ * instead of sitting as a thin column in the middle. The min-height guard keeps
+ * these from fighting compact.css on the rare large-but-short viewport.
+ */
+
+@media (min-width: 1728px) and (min-height: 800px) {
+  .screen {
+    max-width: 1000px;
+  }
+  .screen--wide,
+  .topbar {
+    max-width: 1300px;
+  }
+
+  .display {
+    font-size: clamp(72px, 5.4vw, 104px);
+  }
+  .lede {
+    font-size: 19px;
+  }
+  .stage__title {
+    font-size: clamp(38px, 3vw, 52px);
+  }
+  .kicker {
+    font-size: 13px;
+  }
+
+  .terminal {
+    font-size: 15px;
+  }
+  .code__line {
+    font-size: 15px;
+  }
+  .transmission__byte {
+    font-size: clamp(24px, 2.2vw, 34px);
+  }
+  .hunk__conflict {
+    font-size: 14px;
+  }
+  .chip {
+    font-size: 13px;
+  }
+
+  .finale__title {
+    font-size: clamp(48px, 3.4vw, 68px);
+  }
+  .letter {
+    font-size: 21px;
+    line-height: 1.85;
+  }
+  .finale__scene {
+    max-width: 480px;
+  }
+  .stat__value {
+    font-size: 26px;
+  }
+
+  .btn {
+    font-size: 16px;
+    padding: 15px 30px;
+  }
+}
+
+@media (min-width: 2560px) and (min-height: 800px) {
+  .screen {
+    max-width: 1240px;
+  }
+  .screen--wide,
+  .topbar {
+    max-width: 1640px;
+  }
+
+  .display {
+    font-size: clamp(96px, 5vw, 148px);
+  }
+  .lede {
+    font-size: 22px;
+  }
+  .stage__title {
+    font-size: clamp(46px, 2.6vw, 66px);
+  }
+  .kicker {
+    font-size: 14px;
+    letter-spacing: 0.26em;
+  }
+
+  .terminal {
+    font-size: 17px;
+  }
+  .code__line {
+    font-size: 17px;
+  }
+  .transmission__byte {
+    font-size: 40px;
+    padding: 16px 20px;
+  }
+  .hunk__conflict {
+    font-size: 16px;
+  }
+  .chip {
+    font-size: 15px;
+    padding: 9px 18px;
+  }
+
+  .finale__title {
+    font-size: clamp(60px, 3.2vw, 92px);
+  }
+  .letter {
+    font-size: 23px;
+  }
+  .finale__scene {
+    max-width: 620px;
+  }
+  .stat__value {
+    font-size: 32px;
+  }
+
+  .btn {
+    font-size: 18px;
+    padding: 18px 36px;
+  }
+}

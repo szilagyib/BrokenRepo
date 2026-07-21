@@ -9,9 +9,9 @@ export const DEFAULT_LANGUAGE = 'hu';
 export const STRINGS = {
   hu: {
     'meta.title': 'undisclosed — build failed',
-    'meta.title.revealed': 'Boldog névnapot, Dániel ♥',
+    'meta.title.revealed': 'Boldog névnapot, Baba ♥',
     'brand.repo': 'undisclosed',
-    'brand.repo.revealed': 'project: dániel',
+    'brand.repo.revealed': 'project: mi',
 
     'boot.line.1': '$ git clone git@origin:private/undisclosed.git',
     'boot.line.2': "Cloning into 'undisclosed'...",
@@ -31,6 +31,7 @@ export const STRINGS = {
 
     'nav.stage': 'stage',
     'nav.of': '/',
+    'nav.back': 'Vissza',
     'ui.continue': 'Következő stage →',
     'ui.hint': 'Súgó',
     'ui.lang': 'EN',
@@ -93,14 +94,12 @@ export const STRINGS = {
     'deploy.line.7': '✓ Deployment live.',
 
     'finale.kicker': 'deployment sikeres',
-    'finale.title': 'Boldog névnapot, Dániel!',
+    'finale.title': 'Boldog névnapot, Baba!',
     'finale.p1':
-      'Tudom, hogy egy webapp elég geek névnapi ajándék. Viszont te vagy az egyetlen ember, akiről biztosan tudom, hogy a source-ot is megnézi.',
+      'Csodálatos vagy, és nagyon büszke vagyok rád — arra, aki vagy, és arra, ahogyan a világhoz állsz. Itt van hát feketén-fehéren: te vagy a kedvenc projektem. Nincs benne technikai adósság, és soha nem akarlak refaktorálni.',
     'finale.p2':
-      'Szóval itt van feketén-fehéren, verziókövetve: te vagy a kedvenc projektem. Nincs benne technikai adósság, nincs benne egyetlen TODO sem, és soha nem akarlak refaktorálni.',
-    'finale.p3':
-      'Köszönöm a reggeleket, a hosszú sétákat a kutyával, és azt, hogy melletted minden bug megoldhatónak tűnik.',
-    'finale.signature': 'Szeretlek — Borbála',
+      'Köszönöm a reggeleket, a hosszú sétákat Bonnieval, és azt, hogy melletted van a kedvenc helyem a világon.',
+    'finale.signature': 'Szeretlek — B.',
     'finale.stat.commits': 'commit',
     'finale.stat.commits.value': '∞',
     'finale.stat.bugs': 'nyitott bug',
@@ -113,9 +112,9 @@ export const STRINGS = {
 
   en: {
     'meta.title': 'undisclosed — build failed',
-    'meta.title.revealed': 'Happy name day, Dániel ♥',
+    'meta.title.revealed': 'Happy name day, Baba ♥',
     'brand.repo': 'undisclosed',
-    'brand.repo.revealed': 'project: dániel',
+    'brand.repo.revealed': 'project: us',
 
     'boot.line.1': '$ git clone git@origin:private/undisclosed.git',
     'boot.line.2': "Cloning into 'undisclosed'...",
@@ -135,6 +134,7 @@ export const STRINGS = {
 
     'nav.stage': 'stage',
     'nav.of': '/',
+    'nav.back': 'Back',
     'ui.continue': 'Next stage →',
     'ui.hint': 'Hint',
     'ui.lang': 'HU',
@@ -197,14 +197,12 @@ export const STRINGS = {
     'deploy.line.7': '✓ Deployment live.',
 
     'finale.kicker': 'deployment successful',
-    'finale.title': 'Happy name day, Dániel!',
+    'finale.title': 'Happy name day, Baba!',
     'finale.p1':
-      'I know a web app is a deeply geeky name day present. But you are the one person I am certain will read the source too.',
+      'You are wonderful, and I am so proud of you — of who you are and how you meet the world. So here it is, in writing: you are my favourite project. No technical debt, and I never want to refactor you.',
     'finale.p2':
-      'So here it is, in writing and under version control: you are my favourite project. No technical debt, not a single TODO, and I never want to refactor you.',
-    'finale.p3':
-      'Thank you for the mornings, for the long walks with the dog, and for making every bug feel solvable.',
-    'finale.signature': 'I love you — Borbála',
+      'Thank you for the mornings, for the long walks with Bonnie, and for being my favourite place in the whole world.',
+    'finale.signature': 'I love you — B.',
     'finale.stat.commits': 'commits',
     'finale.stat.commits.value': '∞',
     'finale.stat.bugs': 'open bugs',

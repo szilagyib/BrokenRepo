@@ -300,6 +300,46 @@
   transform: none;
 }
 
+/* --- back / stepper navigation ------------------------------------------ */
+
+.stage__topnav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.stage__topnav .rail {
+  margin-bottom: 0;
+}
+
+.btn--back {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  padding: 7px 14px 7px 11px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.btn--back:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+  background: var(--code-hover);
+}
+
+.rail__step--link {
+  cursor: pointer;
+}
+
+.rail__step--link:hover {
+  color: var(--text);
+  border-color: var(--rose);
+}
+
 /* --- typography --------------------------------------------------------- */
 
 .kicker {
