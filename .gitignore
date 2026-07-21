@@ -4,6 +4,12 @@ test-results/
 playwright-report/
 shots/
 
+# Not committed on purpose: a Windows-generated lock omits Linux-only optional
+# native deps (@emnapi/*), which makes `npm ci` fail on Cloudflare's Linux build.
+# Without a lock, the CI runs `npm install` and resolves per-platform. package.json
+# pins the ranges.
+package-lock.json
+
 # local Claude Code config (holds the git-write marker), not part of the gift
 CLAUDE.md
 .claude/
