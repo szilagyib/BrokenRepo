@@ -665,3 +665,32 @@
   content: "→ ";
   color: var(--text-faint);
 }
+
+/* --- mobile ------------------------------------------------------------- */
+/* Desktop is left exactly as it was; these only apply on narrow screens. */
+
+@media (max-width: 760px) {
+  /* Stage 2 — fit the whole circuit (including the output heart) on screen
+     instead of forcing a horizontal scroll that hides the goal. */
+  .circuit {
+    min-width: 0;
+  }
+  .circuit-card {
+    overflow-x: hidden;
+  }
+  .circuit-scroll {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Stage 4 — wrap the conflict lines so long code never runs past its box. */
+  .hunk__conflict {
+    overflow-x: visible;
+  }
+  .hunk__line,
+  .hunk__preview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

@@ -81,7 +81,7 @@ test.describe('the surprise', () => {
     await page.locator('.lang-toggle').click();
     await playThrough(page, { word: 'LOVE' });
 
-    await expect(page.locator('.finale__title')).toContainText('Happy name day, Baba');
+    await expect(page.locator('.finale__title')).toContainText('Happy name day, Baby');
   });
 });
 

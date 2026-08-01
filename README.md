@@ -1,6 +1,6 @@
 # broken-repo
 
-A nameday surprise disguised as a broken repository. It opens as an anonymous
+A name day surprise disguised as a broken repository. It opens as an anonymous
 project with a failing build; you fix four small engineering puzzles, "deploy" it,
 and the deploy turns out to be the card.
 

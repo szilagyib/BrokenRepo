@@ -112,7 +112,7 @@ export const STRINGS = {
 
   en: {
     'meta.title': 'undisclosed — build failed',
-    'meta.title.revealed': 'Happy name day, Baba ♥',
+    'meta.title.revealed': 'Happy name day, Baby ♥',
     'brand.repo': 'undisclosed',
     'brand.repo.revealed': 'project: us',
 
@@ -197,7 +197,7 @@ export const STRINGS = {
     'deploy.line.7': '✓ Deployment live.',
 
     'finale.kicker': 'deployment successful',
-    'finale.title': 'Happy name day, Baba!',
+    'finale.title': 'Happy name day, Baby!',
     'finale.p1':
       'You are wonderful, and I am so proud of you — of who you are and how you meet the world. So here it is, in writing: you are my favourite project. No technical debt, and I never want to refactor you.',
     'finale.p2':
